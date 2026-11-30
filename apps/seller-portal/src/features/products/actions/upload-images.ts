@@ -5,7 +5,7 @@ import { redirect } from "next/navigation"
 import { revalidatePath } from "next/cache"
 import { SELLER_SESSION_COOKIE } from "@/features/auth/constants"
 import { uploadProductImages, ProductsClientError } from "../services/products-client"
-import type { ImageUploadState } from "../constants"
+import { MAX_PRODUCT_PHOTO_BATCH_BYTES, type ImageUploadState } from "../constants"
 
 export async function uploadImagesAction(
   listingId: string,
@@ -21,6 +21,10 @@ export async function uploadImagesAction(
   const files = formData.getAll("files").filter((f): f is File => f instanceof File && f.size > 0)
   if (!files.length) {
     return { status: "error", message: "Choose at least one image file." }
+  }
+
+  if (files.reduce((total, file) => total + file.size, 0) > MAX_PRODUCT_PHOTO_BATCH_BYTES) {
+    return { status: "error", message: "Product photo uploads must be 4 MB or smaller in total." }
   }
 
   const isPrimary = formData.get("is_primary") === "on"
