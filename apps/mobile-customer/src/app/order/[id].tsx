@@ -7,7 +7,7 @@ import { ScrollView, Text, View } from "react-native";
 
 import { getSessionToken } from "@/features/auth/services/token-storage";
 import { submitPaymentProof } from "@/features/checkout/services/manual-checkout-client";
-import { useCurrency } from "@/features/currency/hooks/use-currency";
+import { formatMoney } from "@/features/discovery/utils/format-price";
 import { type OrderDetail, getOrder } from "@/features/orders/services/orders-client";
 import { orderStatusBadge } from "@/features/orders/utils/order-status";
 import { useLocale, useTranslations } from "@/features/i18n/hooks/use-locale";
@@ -16,7 +16,6 @@ export default function OrderDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const locale = useLocale();
   const t = useTranslations();
-  const { formatPrice } = useCurrency();
   const [order, setOrder] = useState<OrderDetail | null | undefined>(undefined);
   const [reference, setReference] = useState("");
   const [receipt, setReceipt] = useState<ImagePicker.ImagePickerAsset | null>(null);
@@ -112,7 +111,7 @@ export default function OrderDetailScreen() {
           <View className="gap-3 rounded-md border border-ink-100 p-4">
             <Text className="text-h3 text-ink-950">{t("checkout.telebirrTitle")}</Text>
             <Text className="text-body-sm text-ink-600">{t("checkout.sendExactAmount")}</Text>
-            <Text className="text-h1 text-ink-950">{formatPrice(order.total, order.currency_code)}</Text>
+            <Text className="text-h1 text-ink-950">{formatMoney(order.total, order.currency_code)}</Text>
             <Text className="text-body text-ink-800">{order.payment_recipient_name}</Text>
             <Text selectable className="text-h2 text-ink-950">{order.payment_recipient_phone}</Text>
             <Text selectable className="text-body-sm text-ink-600">{t("checkout.orderReference")}: {order.display_id}</Text>
@@ -153,7 +152,7 @@ export default function OrderDetailScreen() {
                         {[item.color, item.size].filter(Boolean).join(" · ")} × {item.quantity}
                       </Text>
                     </View>
-                    <Text className="text-body-sm font-medium text-ink-950">{formatPrice(item.line_total, order.currency_code)}</Text>
+                    <Text className="text-body-sm font-medium text-ink-950">{formatMoney(item.line_total, order.currency_code)}</Text>
                   </View>
                 ))}
               </View>
@@ -176,19 +175,19 @@ export default function OrderDetailScreen() {
         <View className="gap-2 rounded-md border border-ink-100 p-4">
           <View className="flex-row justify-between">
             <Text className="text-body text-ink-700">{t("checkout.subtotal")}</Text>
-            <Text className="text-body text-ink-950">{formatPrice(order.subtotal, order.currency_code)}</Text>
+            <Text className="text-body text-ink-950">{formatMoney(order.subtotal, order.currency_code)}</Text>
           </View>
           <View className="flex-row justify-between">
             <Text className="text-body text-ink-700">{t("checkout.shipping")}</Text>
-            <Text className="text-body text-ink-950">{order.shipping === null ? t("status.pendingQuote") : formatPrice(order.shipping, order.currency_code)}</Text>
+            <Text className="text-body text-ink-950">{order.shipping === null ? t("status.pendingQuote") : formatMoney(order.shipping, order.currency_code)}</Text>
           </View>
           <View className="flex-row justify-between">
             <Text className="text-body text-ink-700">{t("checkout.tax")}</Text>
-            <Text className="text-body text-ink-950">{formatPrice(order.tax, order.currency_code)}</Text>
+            <Text className="text-body text-ink-950">{formatMoney(order.tax, order.currency_code)}</Text>
           </View>
           <View className="flex-row justify-between border-t border-ink-100 pt-2">
             <Text className="text-body-sm font-medium text-ink-950">{t("checkout.total")}</Text>
-            <Text className="text-body-sm font-medium text-ink-950">{order.total === null ? t("status.pendingQuote") : formatPrice(order.total, order.currency_code)}</Text>
+            <Text className="text-body-sm font-medium text-ink-950">{order.total === null ? t("status.pendingQuote") : formatMoney(order.total, order.currency_code)}</Text>
           </View>
         </View>
 

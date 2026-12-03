@@ -1,4 +1,4 @@
-import { Button, ProductCard, ThemedActivityIndicator, ThemedIcon } from "@bawi/mobile-ui";
+import { Button, ProductCard, ThemedActivityIndicator, ThemedIcon, useThemeColors } from "@bawi/mobile-ui";
 import { Image } from "expo-image";
 import { Stack, router, useLocalSearchParams } from "expo-router";
 import * as Haptics from "expo-haptics";
@@ -12,6 +12,7 @@ import {
   View,
   useWindowDimensions,
 } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { getSessionToken } from "@/features/auth/services/token-storage";
@@ -28,9 +29,47 @@ import { addToWishlist, listWishlist, removeFromWishlist } from "@/features/wish
 
 const RELATED_PRODUCTS_LIMIT = 8;
 
+function OptionChip({
+  label,
+  selected,
+  unavailable,
+  onPress,
+}: {
+  label: string;
+  selected: boolean;
+  unavailable?: boolean;
+  onPress: () => void;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="radio"
+      accessibilityState={{ selected, disabled: unavailable }}
+      accessibilityLabel={label}
+      hitSlop={4}
+      onPress={() => {
+        void Haptics.selectionAsync();
+        onPress();
+      }}
+      className={`min-h-11 min-w-11 items-center justify-center rounded-full border px-4 ${
+        selected ? "border-ink-solid bg-ink-solid" : unavailable ? "border-ink-100 bg-paper" : "border-ink-200 bg-surface"
+      }`}
+    >
+      <Text
+        className={`text-body-sm ${
+          selected ? "text-white" : unavailable ? "text-ink-400 line-through" : "text-ink-800"
+        }`}
+      >
+        {label}
+      </Text>
+    </Pressable>
+  );
+}
+
 export default function ProductDetailScreen() {
   const { code } = useLocalSearchParams<{ code: string }>();
   const { width } = useWindowDimensions();
+  const insets = useSafeAreaInsets();
+  const themeColors = useThemeColors();
   const { customer } = useAuth();
   const { addItem } = useCart();
   const locale = useLocale();
@@ -181,7 +220,7 @@ export default function ProductDetailScreen() {
   if (product === null) {
     return (
       <View className="flex-1 items-center justify-center gap-2 bg-paper px-6">
-        <Stack.Screen options={{ title: "Product" }} />
+        <Stack.Screen options={{ title: "" }} />
         <Text className="text-h2 text-ink-950">{t("product.notFound")}</Text>
         <Text className="text-body text-ink-500">{t("product.unavailable")}</Text>
       </View>
@@ -269,7 +308,7 @@ export default function ProductDetailScreen() {
                     height: 80,
                     borderRadius: 6,
                     borderWidth: index === activeImageIndex ? 2 : 0,
-                    borderColor: "#151210",
+                    borderColor: themeColors.ink950,
                   }}
                   contentFit="cover"
                 />
@@ -301,17 +340,13 @@ export default function ProductDetailScreen() {
               <Text className="text-body-sm font-medium text-ink-800">{t("product.colors")}</Text>
               <View className="flex-row flex-wrap gap-2">
                 {product.colors.map((color) => (
-                  <Text
+                  <OptionChip
                     key={color}
+                    label={color}
+                    selected={selectedColor === color}
+                    unavailable={!product.variants.some((v) => v.color === color && v.available_quantity > 0)}
                     onPress={() => setSelectedColor(color)}
-                    className={`rounded-full border px-3 py-1.5 text-body-sm ${
-                      selectedColor === color
-                        ? "border-ink-solid bg-ink-solid text-white"
-                        : "border-ink-200 text-ink-700"
-                    }`}
-                  >
-                    {color}
-                  </Text>
+                  />
                 ))}
               </View>
             </View>
@@ -322,17 +357,17 @@ export default function ProductDetailScreen() {
               <Text className="text-body-sm font-medium text-ink-800">{t("product.sizes")}</Text>
               <View className="flex-row flex-wrap gap-2">
                 {product.sizes.map((size) => (
-                  <Text
+                  <OptionChip
                     key={size}
+                    label={size}
+                    selected={selectedSize === size}
+                    unavailable={
+                      !product.variants.some(
+                        (v) => v.size === size && (selectedColor === null || v.color === selectedColor) && v.available_quantity > 0
+                      )
+                    }
                     onPress={() => setSelectedSize(size)}
-                    className={`rounded-full border px-3 py-1.5 text-body-sm ${
-                      selectedSize === size
-                        ? "border-ink-solid bg-ink-solid text-white"
-                        : "border-ink-200 text-ink-700"
-                    }`}
-                  >
-                    {size}
-                  </Text>
+                  />
                 ))}
               </View>
             </View>
@@ -346,9 +381,6 @@ export default function ProductDetailScreen() {
 
           {addError ? <Text className="text-body-sm text-danger">{addError}</Text> : null}
 
-          <Button disabled={!isAvailable || adding} loading={adding} onPress={onAddToBag}>
-            {added ? t("cart.addedToCart") : t("cart.addToCart")}
-          </Button>
 
           {product.description ? (
             <View className="gap-1 pt-2">
@@ -397,6 +429,20 @@ export default function ProductDetailScreen() {
           </View>
         ) : null}
       </ScrollView>
+      <View
+        className="flex-row items-center gap-3 border-t border-ink-100 bg-paper px-4 pt-3"
+        style={{ paddingBottom: Math.max(insets.bottom, 12) }}
+      >
+        <View className="min-w-0 flex-1">
+          <Text numberOfLines={1} className="text-caption text-ink-500">{product.title}</Text>
+          <Text className="text-h3 font-semibold text-ink-950">{formatPrice(price, product.currency_code)}</Text>
+        </View>
+        <View className="flex-[1.4]">
+          <Button disabled={!isAvailable || adding} loading={adding} onPress={onAddToBag}>
+            {added ? t("cart.addedToCart") : t("cart.addToCart")}
+          </Button>
+        </View>
+      </View>
     </View>
   );
 }

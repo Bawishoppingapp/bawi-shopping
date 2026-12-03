@@ -41,10 +41,11 @@ export async function getPublicProduct(code: string, locale?: string): Promise<P
   }
 
   const data = await response.json();
-  const product = data.product as PublicProduct;
+  const product = data.product as PublicProduct | null | undefined;
+  if (!product) return null;
   return {
     ...product,
-    images: product.images.map(productImageUrl),
+    images: (product.images ?? []).map(productImageUrl),
     thumbnail: product.thumbnail ? productImageUrl(product.thumbnail) : null,
     ai_preview_url: product.ai_preview_url ? productImageUrl(product.ai_preview_url) : null,
   };

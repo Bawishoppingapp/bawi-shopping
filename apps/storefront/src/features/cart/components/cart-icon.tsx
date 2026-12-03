@@ -10,12 +10,19 @@ import { getCart } from "../services/cart-client"
  */
 export async function CartIcon() {
   const locale = await getLocale()
-  const cart = await getCart()
+  // The header renders on every page: a cart/backend hiccup must show an
+  // empty bag icon, never take the whole page down with it.
+  const itemCount = await getCart()
+    .then((cart) => cart.item_count)
+    .catch((error) => {
+      console.error("CartIcon: could not load cart", error)
+      return 0
+    })
 
   return (
     <Link
       href="/cart"
-      aria-label={`${translate(locale, "cart.viewCart")} (${cart.item_count})`}
+      aria-label={`${translate(locale, "cart.viewCart")} (${itemCount})`}
       // Extra padding widens the tappable area to the WCAG-recommended
       // ~44x44px minimum touch target without visually enlarging the
       // icon itself; the negative margin cancels it out for surrounding
@@ -35,9 +42,9 @@ export async function CartIcon() {
         <circle cx="20" cy="21" r="1" />
         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
       </svg>
-      {cart.item_count > 0 && (
+      {itemCount > 0 && (
         <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-neutral-900 px-1 text-[10px] font-medium text-white">
-          {cart.item_count}
+          {itemCount}
         </span>
       )}
     </Link>

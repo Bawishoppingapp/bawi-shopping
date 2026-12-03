@@ -5,6 +5,7 @@ import { Tabs } from "expo-router";
 import { StyleSheet } from "react-native";
 
 import { useAppearance } from "@/features/appearance/hooks/use-appearance";
+import { useCart } from "@/features/cart/hooks/use-cart";
 import { useTranslations } from "@/features/i18n/hooks/use-locale";
 
 const ICON_SIZE = 24;
@@ -14,6 +15,8 @@ export default function TabsLayout() {
   const themeColors = useThemeColors();
   const { appearance } = useAppearance();
   const isDark = appearance === "dark";
+  const { cart } = useCart();
+  const bagCount = cart?.items.reduce((sum, item) => sum + item.quantity, 0) ?? 0;
 
   return (
     <Tabs
@@ -37,21 +40,23 @@ export default function TabsLayout() {
         name="index"
         options={{
           title: t("nav.home"),
-          tabBarIcon: ({ color }) => <Ionicons name="home-outline" size={ICON_SIZE} color={color} />,
+          tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? "home" : "home-outline"} size={ICON_SIZE} color={color} />,
         }}
       />
       <Tabs.Screen
         name="search"
         options={{
           title: t("nav.search"),
-          tabBarIcon: ({ color }) => <Ionicons name="search-outline" size={ICON_SIZE} color={color} />,
+          tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? "search" : "search-outline"} size={ICON_SIZE} color={color} />,
         }}
       />
       <Tabs.Screen
         name="cart"
         options={{
           title: t("nav.cart"),
-          tabBarIcon: ({ color }) => <Ionicons name="bag-outline" size={ICON_SIZE} color={color} />,
+          tabBarBadge: bagCount > 0 ? (bagCount > 99 ? "99+" : bagCount) : undefined,
+          tabBarBadgeStyle: { backgroundColor: themeColors.gold600, color: "#FFFFFF", fontSize: 11 },
+          tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? "bag" : "bag-outline"} size={ICON_SIZE} color={color} />,
         }}
       />
       <Tabs.Screen
@@ -62,14 +67,14 @@ export default function TabsLayout() {
           // section). Left in English rather than guessing a
           // translation for a genuinely new term.
           title: t("nav.wishlist"),
-          tabBarIcon: ({ color }) => <Ionicons name="heart-outline" size={ICON_SIZE} color={color} />,
+          tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? "heart" : "heart-outline"} size={ICON_SIZE} color={color} />,
         }}
       />
       <Tabs.Screen
         name="account"
         options={{
           title: t("nav.account"),
-          tabBarIcon: ({ color }) => <Ionicons name="person-outline" size={ICON_SIZE} color={color} />,
+          tabBarIcon: ({ color, focused }) => <Ionicons name={focused ? "person" : "person-outline"} size={ICON_SIZE} color={color} />,
         }}
       />
     </Tabs>

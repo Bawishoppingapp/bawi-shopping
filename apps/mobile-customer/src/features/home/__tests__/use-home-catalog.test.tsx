@@ -5,7 +5,7 @@ import { categoryCache } from "@/features/discovery/services/discovery-client";
 import { arrivalsCache, useHomeCatalog } from "../hooks/use-home-catalog";
 
 const response = (data: unknown) => ({ ok: true, json: async () => data });
-const catalog = { products: [{ productCode: "one" }], has_more: false, next_cursor: null, facets: { sizes: [], colors: [] } };
+const catalog = { products: [{ productCode: "one", thumbnail: null }], has_more: false, next_cursor: null, facets: { sizes: [], colors: [] } };
 
 beforeEach(() => {
   categoryCache.clear();
