@@ -53,7 +53,8 @@ export default function SellProductDetailScreen() {
     if (!token) return;
     const [result, categoryList] = await Promise.all([
       getMyProduct(token, id).catch(() => null),
-      listCategories(token),
+      // A category outage must not leave the editor on an endless spinner.
+      listCategories(token).catch(() => [] as CategoryOption[]),
     ]);
     setDetail(result);
     setCategories(categoryList);

@@ -11,12 +11,14 @@ describe("products-client", () => {
       json: () => Promise.resolve({ product: { product_code: "abc", currency_code: "etb" } }),
     });
     const result = await getPublicProduct("abc");
-    expect(result).toEqual({ product_code: "abc", currency_code: "etb" });
+    expect(result).toEqual({
+      product_code: "abc", currency_code: "etb", images: [], thumbnail: null, ai_preview_url: null,
+    });
   });
 
   test("appends the locale query param when provided", async () => {
     (globalThis.fetch as jest.Mock).mockResolvedValue({ ok: true, json: () => Promise.resolve({ product: null }) });
-    await getPublicProduct("abc", "am");
+    await expect(getPublicProduct("abc", "am")).resolves.toBeNull();
     expect(globalThis.fetch).toHaveBeenCalledWith(expect.stringContaining("/products/abc?locale=am"));
   });
 

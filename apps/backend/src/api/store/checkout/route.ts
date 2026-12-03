@@ -80,6 +80,16 @@ export async function POST(req: AuthenticatedMedusaRequest, res: MedusaResponse)
     return
   }
 
+  // Telebirr settles in birr and every shipping fee below is configured in
+  // ETB minor units. Adding those to a USD subtotal would produce a total
+  // that is wrong in either currency, so refuse instead of guessing.
+  if (publicCart.currency_code.toLowerCase() !== "etb") {
+    res.status(422).json({
+      message: "Items priced in US dollars can't be paid with Telebirr yet. Please contact Bawi support to order them.",
+    })
+    return
+  }
+
   const variantIds = cart.items
     .map((item) => item.variant_id)
     .filter((id): id is string => !!id)

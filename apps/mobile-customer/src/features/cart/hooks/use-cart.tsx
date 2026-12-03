@@ -32,7 +32,9 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const refresh = useCallback(async () => {
     const [cartId, sessionToken] = await Promise.all([getCartId(), getSessionToken()]);
-    if (!cartId) {
+    // A signed-in customer's cart is found server-side from the session, so
+    // only a signed-out shopper with no guest cart id truly has no cart.
+    if (!cartId && !sessionToken) {
       setCart(null);
       return;
     }
@@ -55,22 +57,23 @@ export function CartProvider({ children }: { children: ReactNode }) {
   // apps/storefront/src/features/cart/actions/merge-cart.ts's
   // mergeGuestCartOnLogin, best-effort so a merge hiccup never blocks
   // auth or shopping.
+  const customerId = customer?.id ?? null;
   useEffect(() => {
-    if (!customer) return;
     (async () => {
       const guestCartId = await getCartId();
       const sessionToken = await getSessionToken();
-      if (!guestCartId || !sessionToken) return;
-      try {
-        await mergeGuestCartIntoCustomerCart(guestCartId, sessionToken);
-      } catch {
-        // Best-effort - the guest cart id simply stays around to retry later.
-        return;
+      if (customerId && guestCartId && sessionToken) {
+        try {
+          await mergeGuestCartIntoCustomerCart(guestCartId, sessionToken);
+          await clearCartId();
+        } catch {
+          // Best-effort - the guest cart id simply stays around to retry later.
+        }
       }
-      await clearCartId();
+      // Sign-in shows the customer's saved bag; sign-out clears it.
       await refresh();
     })();
-  }, [customer, refresh]);
+  }, [customerId, refresh]);
 
   const addItem = useCallback(async (variantId: string, quantity: number) => {
     const [cartId, sessionToken] = await Promise.all([getCartId(), getSessionToken()]);

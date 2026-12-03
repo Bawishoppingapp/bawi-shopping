@@ -17,6 +17,7 @@ import type { CartItem } from "@/features/cart/services/cart-client";
 import { useLocale, useTranslations } from "@/features/i18n/hooks/use-locale";
 import { addToWishlist } from "@/features/wishlist/services/wishlist-client";
 import { EditorialEmptyState } from "@/components/EditorialEmptyState";
+import { useToast } from "@/features/toast/use-toast";
 
 const RECOMMENDATIONS_LIMIT = 8;
 
@@ -29,7 +30,9 @@ function CartLineItem({
   onSaveForLater,
   t,
   formatPrice,
+  busy,
 }: {
+  busy: boolean;
   item: CartItem;
   currencyCode: string;
   onIncrement: () => void;
@@ -40,7 +43,7 @@ function CartLineItem({
   formatPrice: (minorUnits: number, currencyCode: string | null) => string;
 }) {
   return (
-    <View className="flex-row gap-4 border-b border-ink-200 py-5">
+    <View className="flex-row gap-4 border-b border-ink-200 py-5" style={{ opacity: busy ? 0.55 : 1 }}>
       <View className="h-32 w-24 overflow-hidden bg-ink-100">
         {item.thumbnail ? (
           <Image source={{ uri: item.thumbnail }} style={{ width: "100%", height: "100%" }} contentFit="cover" />
@@ -113,6 +116,22 @@ export default function CartScreen() {
   const { formatPrice } = useCurrency();
   const [savingForLater, setSavingForLater] = useState<string | null>(null);
   const [recommendations, setRecommendations] = useState<ProductHit[]>([]);
+  const toast = useToast();
+  const [busyLineId, setBusyLineId] = useState<string | null>(null);
+
+  // One change per line at a time, and a visible message instead of a
+  // silent no-op (or an unhandled rejection) when the network drops.
+  async function changeLine(lineId: string, action: () => Promise<void>) {
+    if (busyLineId) return;
+    setBusyLineId(lineId);
+    try {
+      await action();
+    } catch {
+      toast.show(t("cart.errorGeneric"));
+    } finally {
+      setBusyLineId(null);
+    }
+  }
 
   async function onSaveForLater(item: CartItem) {
     if (!item.product_code || savingForLater) return;
@@ -202,11 +221,18 @@ export default function CartScreen() {
             key={item.id}
             item={item}
             currencyCode={cart.currency_code}
-            onIncrement={() => updateQuantity(item.id, Math.min(item.quantity + 1, item.max_quantity))}
-            onDecrement={() =>
-              item.quantity > 1 ? updateQuantity(item.id, item.quantity - 1) : removeItem(item.id)
+            busy={busyLineId === item.id}
+            onIncrement={() =>
+              item.quantity < item.max_quantity
+                ? changeLine(item.id, () => updateQuantity(item.id, item.quantity + 1))
+                : undefined
             }
-            onRemove={() => removeItem(item.id)}
+            onDecrement={() =>
+              changeLine(item.id, () =>
+                item.quantity > 1 ? updateQuantity(item.id, item.quantity - 1) : removeItem(item.id)
+              )
+            }
+            onRemove={() => changeLine(item.id, () => removeItem(item.id))}
             onSaveForLater={customer && item.product_code ? () => onSaveForLater(item) : null}
             t={t}
             formatPrice={formatPrice}

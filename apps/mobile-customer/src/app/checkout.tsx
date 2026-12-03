@@ -1,8 +1,8 @@
 import { Button, Input, useThemeColors } from "@bawi/mobile-ui";
 import { Image } from "expo-image";
 import * as ImagePicker from "expo-image-picker";
-import { Stack, router } from "expo-router";
-import { useEffect, useRef, useState } from "react";
+import { Stack, router, useFocusEffect } from "expo-router";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -10,8 +10,9 @@ import { listAddresses, type CustomerAddress } from "@/features/addresses/servic
 import { useAuth } from "@/features/auth/hooks/use-auth";
 import { getSessionToken } from "@/features/auth/services/token-storage";
 import { useCart } from "@/features/cart/hooks/use-cart";
-import { startManualCheckout, submitPaymentProof, type ManualCheckout } from "@/features/checkout/services/manual-checkout-client";
+import { CheckoutClientError, startManualCheckout, submitPaymentProof, type ManualCheckout } from "@/features/checkout/services/manual-checkout-client";
 import { useCurrency } from "@/features/currency/hooks/use-currency";
+import { formatMoney } from "@/features/discovery/utils/format-price";
 import { useTranslations } from "@/features/i18n/hooks/use-locale";
 
 function toShippingAddress(a: CustomerAddress) {
@@ -35,10 +36,17 @@ export default function CheckoutScreen() {
   const checkoutKey = useRef(`mobile-${Date.now()}-${Math.random().toString(36).slice(2)}`);
 
   useEffect(() => { if (!customer) router.replace("/login"); }, [customer]);
-  useEffect(() => {
+  // Re-read on focus so an address added from checkout shows up on return.
+  useFocusEffect(useCallback(() => {
     if (!customer) return;
-    getSessionToken().then(listAddresses).then((rows) => setAddress(rows.find((row) => row.is_default_shipping) ?? rows[0] ?? null)).finally(() => setLoading(false));
-  }, [customer]);
+    let active = true;
+    getSessionToken()
+      .then((token) => (token ? listAddresses(token) : []))
+      .then((rows) => { if (active) setAddress(rows.find((row) => row.is_default_shipping) ?? rows[0] ?? null); })
+      .catch(() => { if (active) setError(t("checkout.errorGeneric")); })
+      .finally(() => { if (active) setLoading(false); });
+    return () => { active = false; };
+  }, [customer, t]));
 
   async function createOrder() {
     if (!address) return;
@@ -47,12 +55,18 @@ export default function CheckoutScreen() {
       const token = await getSessionToken();
       if (!token) return;
       const result = await startManualCheckout(token, toShippingAddress(address), checkoutKey.current);
+      // The backend turns the cart into an order; keep the Bag tab badge honest.
+      void refresh();
       if (result.status === "pending_quote" || result.total === null || result.shipping === null || !result.payment_recipient_phone) {
         router.replace(`/order/${result.order_id}`);
       } else {
         setCheckout(result);
       }
-    } catch { setError(t("checkout.errorGeneric")); }
+    } catch (err) {
+      // Validation problems (empty bag, unsupported address, currency) come
+      // back with a specific reason - show it rather than a generic retry.
+      setError(err instanceof CheckoutClientError && err.message ? err.message : t("checkout.errorGeneric"));
+    }
     finally { setSubmitting(false); }
   }
 
@@ -87,12 +101,12 @@ export default function CheckoutScreen() {
         <Text className="text-h2 text-ink-950">{t("checkout.shippingAddress")}</Text>
         {address ? <View className="rounded-md border border-ink-100 p-4"><Text className="font-medium text-ink-950">{address.first_name} {address.last_name}</Text><Text className="text-body-sm text-ink-600">{address.address_1}, {address.city}</Text></View> : <View className="gap-3 rounded-md border border-ink-100 p-4"><Text className="text-body-sm text-ink-700">{t("checkout.addressRequired")}</Text><Button variant="secondary" onPress={() => router.push("/(tabs)/account/addresses/new")}>{t("address.add")}</Button></View>}
         <Text className="text-h2 text-ink-950">{t("checkout.orderSummary")}</Text>
-        <View className="gap-2 rounded-md border border-ink-100 p-4"><View className="flex-row justify-between"><Text>{t("checkout.subtotal")}</Text><Text>{formatPrice(cart.subtotal, cart.currency_code)}</Text></View><Text className="text-caption text-ink-500">{t("checkout.quoteNotice")}</Text><Text className="text-caption text-ink-500">{t("checkout.taxCalculated")}</Text></View>
+        <View className="gap-2 rounded-md border border-ink-100 p-4"><View className="flex-row justify-between"><Text className="text-body text-ink-700">{t("checkout.subtotal")}</Text><Text className="text-body text-ink-950">{formatPrice(cart.subtotal, cart.currency_code)}</Text></View><Text className="text-caption text-ink-500">{t("checkout.quoteNotice")}</Text><Text className="text-caption text-ink-500">{t("checkout.taxCalculated")}</Text></View>
         <Button onPress={createOrder} loading={submitting} disabled={!address}>{t("checkout.requestQuote")}</Button>
       </> : <>
         <Text className="text-h2 text-ink-950">{t("checkout.telebirrTitle")}</Text>
-        <View className="gap-3 rounded-md border border-ink-100 p-4"><Text className="text-body-sm text-ink-600">{t("checkout.sendExactAmount")}</Text><Text className="text-h1 text-ink-950">{checkout.total === null ? t("status.pendingQuote") : formatPrice(checkout.total, checkout.currency_code)}</Text><Text className="text-body text-ink-800">{checkout.payment_recipient_name}</Text><Text selectable className="text-h2 text-ink-950">{checkout.payment_recipient_phone}</Text><Text selectable className="text-body-sm text-ink-600">{t("checkout.orderReference")}: {checkout.display_id}</Text></View>
-        <View className="gap-1 rounded-md border border-ink-100 p-4"><View className="flex-row justify-between"><Text>{t("checkout.subtotal")}</Text><Text>{formatPrice(checkout.subtotal, checkout.currency_code)}</Text></View><View className="flex-row justify-between"><Text>{t("checkout.shipping")}</Text><Text>{checkout.shipping === null ? t("status.pendingQuote") : formatPrice(checkout.shipping, checkout.currency_code)}</Text></View><View className="flex-row justify-between"><Text>{t("checkout.tax")}</Text><Text>{formatPrice(checkout.tax, checkout.currency_code)}</Text></View><View className="mt-2 flex-row justify-between border-t border-ink-100 pt-2"><Text className="font-semibold">{t("checkout.total")}</Text><Text className="font-semibold">{checkout.total === null ? t("status.pendingQuote") : formatPrice(checkout.total, checkout.currency_code)}</Text></View></View>
+        <View className="gap-3 rounded-md border border-ink-100 p-4"><Text className="text-body-sm text-ink-600">{t("checkout.sendExactAmount")}</Text><Text className="text-h1 text-ink-950">{checkout.total === null ? t("status.pendingQuote") : formatMoney(checkout.total, checkout.currency_code)}</Text><Text className="text-body text-ink-800">{checkout.payment_recipient_name}</Text><Text selectable className="text-h2 text-ink-950">{checkout.payment_recipient_phone}</Text><Text selectable className="text-body-sm text-ink-600">{t("checkout.orderReference")}: {checkout.display_id}</Text></View>
+        <View className="gap-1 rounded-md border border-ink-100 p-4"><View className="flex-row justify-between"><Text className="text-body text-ink-700">{t("checkout.subtotal")}</Text><Text className="text-body text-ink-950">{formatMoney(checkout.subtotal, checkout.currency_code)}</Text></View><View className="flex-row justify-between"><Text className="text-body text-ink-700">{t("checkout.shipping")}</Text><Text className="text-body text-ink-950">{checkout.shipping === null ? t("status.pendingQuote") : formatMoney(checkout.shipping, checkout.currency_code)}</Text></View><View className="flex-row justify-between"><Text className="text-body text-ink-700">{t("checkout.tax")}</Text><Text className="text-body text-ink-950">{formatMoney(checkout.tax, checkout.currency_code)}</Text></View><View className="mt-2 flex-row justify-between border-t border-ink-100 pt-2"><Text className="font-semibold text-ink-950">{t("checkout.total")}</Text><Text className="font-semibold text-ink-950">{checkout.total === null ? t("status.pendingQuote") : formatMoney(checkout.total, checkout.currency_code)}</Text></View></View>
         <Input label={t("checkout.transactionReference")} value={reference} onChangeText={setReference} autoCapitalize="characters" />
         <Button variant="secondary" onPress={chooseReceipt}>{receipt ? t("checkout.changeReceipt") : t("checkout.uploadReceipt")}</Button>
         {receipt ? <Image source={{ uri: receipt.uri }} style={{ width: "100%", height: 220, borderRadius: 8 }} contentFit="contain"/> : null}
