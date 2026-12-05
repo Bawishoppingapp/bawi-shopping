@@ -1,0 +1,10 @@
+{
+  // Bawi photo studio: turns a seller's photo into a uniform catalog image
+  // (background removed, centred on light grey, 1024x1024 JPEG).
+  // Deploy: npx wrangler deploy   Secret: npx wrangler secret put PHOTO_WORKER_SECRET
+  "name": "bawi-photo-studio",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-01",
+  "images": { "binding": "IMAGES" },
+  "observability": { "enabled": true }
+}

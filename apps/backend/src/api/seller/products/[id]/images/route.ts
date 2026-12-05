@@ -5,7 +5,7 @@ import { resolveVendorId } from "../../../utils"
 import { PRODUCT_LISTING_MODULE } from "../../../../../modules/product-listing"
 import type ProductListingModuleService from "../../../../../modules/product-listing/service"
 
-import { standardizeProductImage } from "../../../../../product-images/standardize"
+import { photoWorkerConfig, standardizeProductImage } from "../../../../../product-images/standardize"
 
 const ALLOWED_MIME_TYPES = new Set(["image/jpeg", "image/png", "image/webp"])
 const MAX_FILE_SIZE_BYTES = 20 * 1024 * 1024 // 20MB per photo
@@ -63,8 +63,8 @@ export async function POST(
     }
   }
 
-  const apiKey = process.env.OPENAI_API_KEY?.trim()
-  if (!apiKey) {
+  const workerConfig = photoWorkerConfig()
+  if (!workerConfig) {
     res.status(503).json({ message: "Product photo processing is unavailable." })
     return
   }
@@ -72,7 +72,7 @@ export async function POST(
   let standardizedFiles
   try {
     standardizedFiles = await Promise.all(
-      files.map((file) => standardizeProductImage(file, apiKey))
+      files.map((file) => standardizeProductImage(file, workerConfig))
     )
   } catch {
     res.status(502).json({
