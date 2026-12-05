@@ -56,7 +56,7 @@ function OptionChip({
     >
       <Text
         className={`text-body-sm ${
-          selected ? "text-white" : unavailable ? "text-ink-400 line-through" : "text-ink-800"
+          selected ? "text-on-solid" : unavailable ? "text-ink-400 line-through" : "text-ink-800"
         }`}
       >
         {label}

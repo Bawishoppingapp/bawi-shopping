@@ -41,7 +41,7 @@ export async function addToCart(
     if (error instanceof CartError) {
       return { status: "error", formError: error.message }
     }
-    return { status: "error", formError: "Could not add this item to your cart." }
+    return { status: "error", formError: "Could not add this item to your bag." }
   }
 
   return { status: "idle" }

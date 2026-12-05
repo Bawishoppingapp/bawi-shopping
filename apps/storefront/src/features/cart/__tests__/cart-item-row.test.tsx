@@ -18,7 +18,7 @@ function item(overrides: Partial<CartItem> = {}): CartItem {
     product_code: "BW-ABC123",
     title: "Denim Jacket",
     thumbnail: null,
-    brand: "Bawi Shopping Seller",
+    brand: "Bawi",
     color: "Blue",
     size: "M",
     quantity: 2,
@@ -45,7 +45,7 @@ describe("CartItemRow", () => {
   test("renders title, brand, color/size, product code, and line total", () => {
     renderRow()
     expect(screen.getByText("Denim Jacket")).toBeInTheDocument()
-    expect(screen.getByText("Bawi Shopping Seller")).toBeInTheDocument()
+    expect(screen.getByText("Bawi")).toBeInTheDocument()
     expect(screen.getByText("Blue / M")).toBeInTheDocument()
     expect(screen.getByText("BW-ABC123")).toBeInTheDocument()
     expect(screen.getByText("$100.00")).toBeInTheDocument()

@@ -5,7 +5,7 @@
   "nav.account": "Account",
   "nav.categories": "Categories",
   "nav.search": "Search",
-  "nav.cart": "Cart",
+  "nav.cart": "Bag",
   "footer.terms": "Terms of Service",
   "footer.privacy": "Privacy Policy",
   "footer.returns": "Returns & Refunds",
@@ -41,7 +41,7 @@
   "product.notFound": "Product not found",
   "product.soldOut": "Sold out",
   "home.hero.title": "Effortless style, curated for you",
-  "home.hero.subtitle": "Discover fashion from independent brands and boutiques",
+  "home.hero.subtitle": "Hand-picked fashion, delivered by Bawi",
   "home.hero.cta": "Shop new arrivals",
   "home.shopByCategory": "Shop by category",
   "home.newArrivals": "New arrivals",
@@ -75,14 +75,14 @@
   "pagination.loadMore": "Load more",
   "pagination.loading": "Loading...",
   "category.notFound": "Category not found",
-  "cart.title": "Your cart",
-  "cart.empty": "Your cart is empty",
+  "cart.title": "Your bag",
+  "cart.empty": "Your bag is empty",
   "cart.emptyHint": "Browse products and add something you like.",
   "cart.continueShopping": "Continue shopping",
   "cart.quantity": "Quantity",
   "cart.update": "Update",
   "cart.remove": "Remove",
-  "cart.clearCart": "Clear cart",
+  "cart.clearCart": "Clear bag",
   "cart.subtotal": "Subtotal",
   "cart.shippingEstimate": "Estimated shipping",
   "cart.free": "Free",
@@ -92,13 +92,13 @@
   "cart.itemUnavailable": "This item is no longer available",
   "cart.priceChanged": "The price of this item has changed",
   "cart.quantityExceedsInventory": "Only a limited quantity is available",
-  "cart.addToCart": "Add to cart",
+  "cart.addToCart": "Add to bag",
   "cart.adding": "Adding...",
-  "cart.addedToCart": "Added to cart",
+  "cart.addedToCart": "Added to bag",
   "cart.selectColor": "Color",
   "cart.selectSize": "Size",
-  "cart.viewCart": "View cart",
-  "cart.errorGeneric": "Something went wrong with your cart",
+  "cart.viewCart": "View bag",
+  "cart.errorGeneric": "Something went wrong with your bag",
   "checkout.title": "Checkout",
   "checkout.shippingAddress": "Shipping address",
   "checkout.firstName": "First name",
@@ -120,7 +120,7 @@
   "checkout.tax": "Estimated tax",
   "checkout.total": "Total",
   "checkout.errorGeneric": "Something went wrong during checkout. Please try again.",
-  "checkout.cartEmpty": "Your cart is empty.",
+  "checkout.cartEmpty": "Your bag is empty.",
   "checkout.paymentError": "Your payment could not be completed. Please try again.",
   "order.confirmationTitle": "Order confirmed",
   "order.confirmationThankYou": "Thank you for your order!",
@@ -137,7 +137,7 @@
   "order.deliveryCode": "Delivery code",
   "order.deliveryCodeHint": "Share this code with the courier when your order arrives",
   "order.cancelOrder": "Cancel this order",
-  "order.cancelHint": "You can cancel while the seller hasn't started preparing your order yet.",
+  "order.cancelHint": "You can cancel until we start preparing your order.",
   "order.requestReturn": "Request a return",
   "order.returnReasonLabel": "Reason for return",
   "order.returnReasonDamaged": "Item arrived damaged",
@@ -158,7 +158,7 @@
   "common.off": "Off",
   "common.details": "Details",
   "home.welcome": "Welcome, {name}",
-  "home.tagline": "Fashion, from independent brands.",
+  "home.tagline": "Made in Addis. Made to be loved.",
   "home.recentlyViewed": "Recently viewed",
   "home.justIn": "Just In",
   "home.justInSubtitle": "Fresh from this week's drops",
@@ -200,7 +200,7 @@
   "auth.networkError": "Couldn't reach the server. Check your connection and try again.",
   "auth.accountExists": "An account with this email already exists.",
   "auth.registrationIncomplete": "Your account was created, but we couldn't sign you in. Please try logging in.",
-  "auth.registerSubtitle": "Shop independent fashion brands on Bawi.",
+  "auth.registerSubtitle": "Create your Bawi account to start shopping.",
   "auth.welcomeBack": "Welcome back",
   "auth.loginSubtitle": "Log in to your Bawi account.",
   "auth.forgotPassword": "Forgot password?",
@@ -257,7 +257,7 @@
   ,"home.promoTitle": "Free shipping over {amount}"
   ,"account.currency": "Currency"
   ,"account.currencyDescription": "Choose the currency used to display prices throughout the app."
-  ,"account.currencyNotice": "Converted prices use the latest available exchange rate. Checkout preserves the seller's actual transaction currency and confirms it before payment."
+  ,"account.currencyNotice": "Converted prices use the latest available exchange rate. Checkout confirms the final currency before payment."
   ,"account.currencyAttribution": "Exchange rates by ExchangeRate-API"
   ,"currency.etb": "Ethiopian birr"
   ,"currency.usd": "US dollar"
@@ -296,7 +296,7 @@
   ,"onboarding.swipeHint": "Swipe to explore"
   ,"onboarding.one.eyebrow": "Your style, your way"
   ,"onboarding.one.title": "Fashion that feels like you."
-  ,"onboarding.one.body": "Discover thoughtfully selected clothing, shoes, and accessories from independent sellers."
+  ,"onboarding.one.body": "Discover thoughtfully selected clothing, shoes, and accessories, curated by Bawi."
   ,"onboarding.two.eyebrow": "Find it faster"
   ,"onboarding.two.title": "From inspiration to your perfect find."
   ,"onboarding.two.body": "Browse curated categories and search the styles you love—all in one effortless experience."
@@ -304,16 +304,18 @@
   ,"onboarding.three.title": "Local fashion, delivered with care."
   ,"onboarding.three.body": "Shop in ETB, pay securely through Telebirr, and follow your order every step of the way."
   ,"home.productsComingSoon": "New styles are on the way"
-  ,"home.productsComingSoonBody": "Approved products will appear here as sellers add their collections."
+  ,"home.productsComingSoonBody": "New pieces will appear here as soon as they're ready."
   ,"home.comingSoon": "Coming soon"
   ,"home.trendingNow": "The Bawi edit"
-  ,"home.trendingSubtitle": "Fresh finds from independent brands"
+  ,"home.trendingSubtitle": "Fresh finds, picked by Bawi"
   ,"home.moreToExplore": "More to explore"
   ,"search.audience.women": "Women"
   ,"search.audience.men": "Men"
   ,"search.audience.girls": "Girls"
   ,"search.audience.boys": "Boys"
   ,"search.audience.baby": "Baby"
+  ,"search.audience.youngWomen": "Young Women"
+  ,"search.audience.kids": "Kids"
   ,"search.category.all": "Shop all"
   ,"search.category.newIn": "New in"
   ,"search.category.dresses": "Dresses"

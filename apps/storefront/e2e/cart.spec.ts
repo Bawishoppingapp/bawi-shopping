@@ -103,24 +103,24 @@ test.describe("Multi-vendor shopping cart", () => {
     page,
   }) => {
     await page.goto(`/products/${productA.code}`)
-    await page.getByRole("button", { name: "Add to cart" }).click()
-    await expect(page.getByText("Added to cart")).toBeVisible()
+    await page.getByRole("button", { name: "Add to bag" }).click()
+    await expect(page.getByText("Added to bag")).toBeVisible()
 
     await page.goto(`/products/${productB.code}`)
-    await page.getByRole("button", { name: "Add to cart" }).click()
-    await expect(page.getByText("Added to cart")).toBeVisible()
+    await page.getByRole("button", { name: "Add to bag" }).click()
+    await expect(page.getByText("Added to bag")).toBeVisible()
 
     await page.goto("/cart")
     await expect(page.getByText(productA.title)).toBeVisible()
     await expect(page.getByText(productB.title)).toBeVisible()
     // One unified cart heading, not a per-vendor grouping anywhere.
-    await expect(page.getByRole("heading", { name: "Your cart" })).toBeVisible()
+    await expect(page.getByRole("heading", { name: "Your bag" })).toBeVisible()
   })
 
   test("guest updates a quantity and removes an item", async ({ page }) => {
     await page.goto(`/products/${productA.code}`)
-    await page.getByRole("button", { name: "Add to cart" }).click()
-    await expect(page.getByText("Added to cart")).toBeVisible()
+    await page.getByRole("button", { name: "Add to bag" }).click()
+    await expect(page.getByText("Added to bag")).toBeVisible()
 
     await page.goto("/cart")
     const quantityInput = page.getByLabel("Quantity")
@@ -129,7 +129,7 @@ test.describe("Multi-vendor shopping cart", () => {
     await expect(page.getByLabel("Quantity")).toHaveValue("3")
 
     await page.getByRole("button", { name: "Remove" }).click()
-    await expect(page.getByText("Your cart is empty")).toBeVisible()
+    await expect(page.getByText("Your bag is empty")).toBeVisible()
   })
 
   test("no vendor identity or private SKU appears in the cart UI or network response", async ({
@@ -143,12 +143,12 @@ test.describe("Multi-vendor shopping cart", () => {
     })
 
     await page.goto(`/products/${productA.code}`)
-    await page.getByRole("button", { name: "Add to cart" }).click()
-    await expect(page.getByText("Added to cart")).toBeVisible()
+    await page.getByRole("button", { name: "Add to bag" }).click()
+    await expect(page.getByText("Added to bag")).toBeVisible()
 
     await page.goto("/cart")
     await expect(page.getByText(productA.title)).toBeVisible()
-    await expect(page.getByText("Bawi Shopping Seller")).toBeVisible()
+    await expect(page.getByText("Bawi")).toBeVisible()
     await expect(page.getByText(productA.sellerSlug)).not.toBeVisible()
 
     expect(cartResponseBody).not.toMatch(/vendor_id/i)
@@ -164,8 +164,8 @@ test.describe("Multi-vendor shopping cart", () => {
     })
 
     await page.goto(`/products/${flaggable.code}`)
-    await page.getByRole("button", { name: "Add to cart" }).click()
-    await expect(page.getByText("Added to cart")).toBeVisible()
+    await page.getByRole("button", { name: "Add to bag" }).click()
+    await expect(page.getByText("Added to bag")).toBeVisible()
 
     await post("/seller-test-support/set-variant-availability", {
       variant_id: flaggable.variantId,
@@ -184,8 +184,8 @@ test.describe("Multi-vendor shopping cart", () => {
     page,
   }) => {
     await page.goto(`/products/${productB.code}`)
-    await page.getByRole("button", { name: "Add to cart" }).click()
-    await expect(page.getByText("Added to cart")).toBeVisible()
+    await page.getByRole("button", { name: "Add to bag" }).click()
+    await expect(page.getByText("Added to bag")).toBeVisible()
 
     const email = `e2e-cart-register-${suffix}@example.test`
     await page.goto("/register")
@@ -217,8 +217,8 @@ test.describe("Multi-vendor shopping cart", () => {
     await expect(page).toHaveURL(/\/account$/)
 
     await page.goto(`/products/${productA.code}`)
-    await page.getByRole("button", { name: "Add to cart" }).click()
-    await expect(page.getByText("Added to cart")).toBeVisible()
+    await page.getByRole("button", { name: "Add to bag" }).click()
+    await expect(page.getByText("Added to bag")).toBeVisible()
 
     // Simulate returning later: fresh context via clearing cookies, then log
     // back in - the cart must resolve by customer_id, not the old cookie.

@@ -21,7 +21,7 @@ const containerByVariant: Record<Variant, string> = {
 };
 
 const textByVariant: Record<Variant, string> = {
-  primary: "text-white",
+  primary: "text-on-solid",
   secondary: "text-ink-950",
   ghost: "text-ink-950",
   destructive: "text-white",
@@ -68,7 +68,7 @@ export function Button({
       {...props}
     >
       {loading ? (
-        <ActivityIndicator color={variant === "secondary" || variant === "ghost" ? themeColors.ink950 : "#FFFFFF"} />
+        <ActivityIndicator color={variant === "secondary" || variant === "ghost" ? themeColors.ink950 : variant === "primary" ? themeColors.onSolid : "#FFFFFF"} />
       ) : (
         <Text
           className={`shrink text-center font-medium ${textByVariant[variant]} ${sizeClasses[size].text}`}

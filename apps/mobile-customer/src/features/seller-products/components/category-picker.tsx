@@ -27,7 +27,7 @@ export function CategoryPicker({ categories, selectedIds, onChange, error }: Cat
                 selected ? "border-ink-solid bg-ink-solid" : "border-ink-200"
               }`}
             >
-              <Text className={`text-body-sm ${selected ? "text-white" : "text-ink-700"}`}>
+              <Text className={`text-body-sm ${selected ? "text-on-solid" : "text-ink-700"}`}>
                 {category.name}
               </Text>
             </Pressable>

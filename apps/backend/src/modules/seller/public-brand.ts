@@ -1,13 +1,14 @@
-// A vendor's own store name/brand is private by default - only Bawi admin
-// approval (seller.public_brand_display_approved) makes it publicly
-// displayable (see docs/DECISIONS.md, CLAUDE.md). Every public-facing
-// response that would otherwise surface a seller's name must resolve it
-// through this function instead of reading seller.name directly.
-const UNAPPROVED_BRAND_LABEL = "Bawi Shopping Seller"
+// Bawi is the seller of record for every product and order, and customers
+// must never learn which vendor supplies an item (see docs/SECURITY.md §11
+// and docs/DECISIONS.md). Every customer-facing response that would
+// otherwise surface a seller resolves it through this function, which
+// always returns Bawi's own name. The seller argument is kept so callers
+// stay unchanged; `public_brand_display_approved` no longer reveals a name.
+export const PUBLIC_BRAND_LABEL = "Bawi"
 
-export function resolvePublicBrand(seller: {
+export function resolvePublicBrand(_seller: {
   name: string
   public_brand_display_approved: boolean
 }): string {
-  return seller.public_brand_display_approved ? seller.name : UNAPPROVED_BRAND_LABEL
+  return PUBLIC_BRAND_LABEL
 }

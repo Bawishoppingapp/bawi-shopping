@@ -299,13 +299,13 @@ describe("Multi-vendor shopping cart (real server, real Postgres)", () => {
       expect(Object.keys(item)).not.toContain("vendor_id")
     })
 
-    test("a private, unapproved brand name is never shown - only the generic fallback label", async () => {
+    test("a seller name is never shown - customers only ever see Bawi", async () => {
       const seller = await provisionSeller("hidden-brand-seller")
       const admin = await createAdmin()
       const { variantId } = await createApprovedProductWithVariant(seller.token, admin)
 
       const added = await post("/store/cart/items", { variant_id: variantId, quantity: 1 })
-      expect(added.data.cart.items[0].brand).toBe("Bawi Shopping Seller")
+      expect(added.data.cart.items[0].brand).toBe("Bawi")
       expect(added.data.cart.items[0].brand).not.toContain(seller.slug)
     })
 
