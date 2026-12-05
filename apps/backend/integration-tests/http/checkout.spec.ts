@@ -195,7 +195,7 @@ describe("Checkout and multi-vendor order splitting (real server, real Postgres)
     const serialized = JSON.stringify(orderDetail.data.order)
     expect(serialized).not.toContain("vendor_id")
     for (const vendorOrder of orderDetail.data.order.vendor_orders) {
-      expect(vendorOrder.brand).toBe("Bawi Shopping Seller")
+      expect(vendorOrder.brand).toBe("Bawi")
     }
 
     expect(await availableQuantity(productA.productCode, productA.variantId)).toBe(9)

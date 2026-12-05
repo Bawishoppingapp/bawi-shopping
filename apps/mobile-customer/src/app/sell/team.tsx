@@ -25,7 +25,7 @@ function RoleChip({ label, selected, onPress }: { label: string; selected: boole
       onPress={onPress}
       className={`rounded-full border px-3 py-2 ${selected ? "border-ink-solid bg-ink-solid" : "border-ink-200 bg-surface"}`}
     >
-      <Text className={`text-body-sm ${selected ? "text-white" : "text-ink-950"}`}>{label}</Text>
+      <Text className={`text-body-sm ${selected ? "text-on-solid" : "text-ink-950"}`}>{label}</Text>
     </Pressable>
   );
 }

@@ -89,16 +89,20 @@ export function FilterControls({
         </Select>
       </FormField>
 
-      <FormField label={labels.brand}>
-        <Select name="brand" defaultValue={searchParams.get("brand") ?? ""}>
-          <option value="">{labels.all}</option>
-          {brands.map((brand) => (
-            <option key={brand.slug} value={brand.slug}>
-              {brand.name}
-            </option>
-          ))}
-        </Select>
-      </FormField>
+      {/* Shown only if a brand list is ever offered again; the backend
+          returns none so customers never see who supplies Bawi. */}
+      {brands.length > 0 && (
+        <FormField label={labels.brand}>
+          <Select name="brand" defaultValue={searchParams.get("brand") ?? ""}>
+            <option value="">{labels.all}</option>
+            {brands.map((brand) => (
+              <option key={brand.slug} value={brand.slug}>
+                {brand.name}
+              </option>
+            ))}
+          </Select>
+        </FormField>
+      )}
 
       {sizes.length > 0 && (
         <FormField label={labels.size}>

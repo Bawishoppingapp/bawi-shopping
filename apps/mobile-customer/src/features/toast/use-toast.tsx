@@ -94,9 +94,9 @@ function ToastView({
         onPress={options?.onPress}
         className="flex-row items-center justify-between gap-3 rounded-lg bg-ink-solid px-4 py-3.5"
       >
-        <Text className="flex-1 text-body-sm text-white">{message}</Text>
+        <Text className="flex-1 text-body-sm text-on-solid">{message}</Text>
         {options?.actionLabel ? (
-          <Text className="text-body-sm font-medium text-gold-500">{options.actionLabel}</Text>
+          <Text className="text-body-sm font-semibold text-on-solid underline">{options.actionLabel}</Text>
         ) : null}
       </Pressable>
     </Animated.View>

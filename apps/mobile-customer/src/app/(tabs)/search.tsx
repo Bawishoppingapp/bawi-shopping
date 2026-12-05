@@ -32,7 +32,7 @@ function Chip({ label, selected, onPress }: { label: string; selected: boolean; 
         selected ? "border-ink-solid bg-ink-solid" : "border-ink-200 bg-surface"
       }`}
     >
-      <Text className={`text-body-sm ${selected ? "text-white" : "text-ink-700"}`}>{label}</Text>
+      <Text className={`text-body-sm ${selected ? "text-on-solid" : "text-ink-700"}`}>{label}</Text>
     </Pressable>
   );
 }

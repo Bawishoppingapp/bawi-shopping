@@ -16,6 +16,8 @@ export interface ThemeColors {
   ink400: string;
   gold600: string;
   surface: string;
+  /** Text/icons on an `ink-solid` fill (primary buttons, selected chips). */
+  onSolid: string;
   success: string;
 }
 
@@ -27,6 +29,7 @@ const LIGHT: ThemeColors = {
   ink400: "#8C8175",
   gold600: "#B8863B",
   surface: "#FFFFFF",
+  onSolid: "#FFFFFF",
   success: "#2F7A4D",
 };
 
@@ -38,6 +41,7 @@ const DARK: ThemeColors = {
   ink400: "#6E6459",
   gold600: "#D3A15B",
   surface: "#211D17",
+  onSolid: "#151210",
   success: "#4CAF74",
 };
 

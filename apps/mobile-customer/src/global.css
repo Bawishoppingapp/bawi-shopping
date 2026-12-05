@@ -26,6 +26,8 @@
   --color-ink-100: 239 233 224;
   --color-paper: 251 248 244;
   --color-surface: 255 255 255;
+  --color-ink-solid: 21 18 16;
+  --color-on-solid: 255 255 255;
   --color-gold-600: 184 134 59;
   --color-gold-500: 199 154 84;
   --color-gold-100: 245 233 211;
@@ -54,6 +56,8 @@
     --color-ink-100: 42 38 32;
     --color-paper: 23 20 15;
     --color-surface: 33 29 23;
+    --color-ink-solid: 243 238 230;
+    --color-on-solid: 21 18 16;
     --color-gold-600: 211 161 91;
     --color-gold-500: 220 174 112;
     --color-gold-100: 59 46 26;

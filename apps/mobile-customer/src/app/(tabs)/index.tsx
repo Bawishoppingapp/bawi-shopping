@@ -97,7 +97,7 @@ export default function HomeScreen() {
             eyebrow={t(item.hasProducts ? "home.justIn" : "home.trendingNow")}
             headline={t("home.hero.title")}
             body={t("home.hero.subtitle")}
-            ctaLabel={t(item.hasProducts ? "home.hero.cta" : "home.shopByCategory")}
+            ctaLabel={t(item.hasProducts ? "home.hero.cta" : "onboarding.start")}
             ctaHref="/(tabs)/search"
           />
         );

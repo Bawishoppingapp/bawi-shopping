@@ -23,12 +23,13 @@ describe("Search department category matching", () => {
     expect(findBrowseCategory(categories, audience("men"), choice("shoes", "men"))?.id).toBe("men-shoes");
   });
 
-  it("keeps girls, boys, and baby browsing separate from adult categories", () => {
-    const categories = [category("adult-dresses", "dresses"), category("kids", "kids")];
-    expect(BROWSE_AUDIENCES.map((entry) => entry.key)).toEqual(["women", "men", "girls", "boys", "baby"]);
-    expect(findBrowseCategory(categories, audience("girls"), choice("dresses", "girls"))).toBeUndefined();
-    expect(findBrowseCategory(categories, audience("boys"), choice("shoes", "boys"))).toBeUndefined();
-    expect(findBrowseCategory(categories, audience("baby"), choice("shoes", "baby"))).toBeUndefined();
+  it("offers the live top-level audiences and keeps kids separate from adult categories", () => {
+    const categories = [category("adult-dresses", "dresses"), category("kids", "kids"), category("young", "young-women")];
+    expect(BROWSE_AUDIENCES.map((entry) => entry.key)).toEqual(["women", "youngWomen", "men", "kids"]);
+    expect(findBrowseCategory(categories, audience("kids"), choice("all", "kids"))?.id).toBe("kids");
+    expect(findBrowseCategory(categories, audience("kids"), choice("dresses", "kids"))).toBeUndefined();
+    expect(findBrowseCategory(categories, audience("youngWomen"), choice("all", "youngWomen"))?.id).toBe("young");
+    expect(findBrowseCategory(categories, audience("youngWomen"), choice("dresses", "youngWomen"))?.id).toBe("adult-dresses");
   });
 
   it("maps a curated Habesha kemis choice to the existing flat Habesha Wear category", () => {
