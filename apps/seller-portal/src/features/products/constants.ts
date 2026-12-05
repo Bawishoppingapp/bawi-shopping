@@ -31,3 +31,5 @@ export interface ImageUploadState {
 export const initialImageUploadState: ImageUploadState = {
   status: "idle",
 }
+
+export const MAX_PRODUCT_PHOTO_BATCH_BYTES = 4 * 1024 * 1024

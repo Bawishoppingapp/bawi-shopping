@@ -14,12 +14,6 @@ interface ImageUploaderProps {
   onUploaded: () => void;
 }
 
-/**
- * The upload route itself doesn't gate on listing status (see
- * seller-products-client.ts's doc comment) - `editable` here is a UI-only
- * restriction matching the web seller-portal's own behavior, not a
- * backend constraint we're relying on for correctness.
- */
 export function ImageUploader({ listingId, images, editable, onUploaded }: ImageUploaderProps) {
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -74,7 +68,7 @@ export function ImageUploader({ listingId, images, editable, onUploaded }: Image
       {editable ? (
         <View className="gap-3 rounded-md border border-gold-300 bg-gold-50 p-4">
           <View className="gap-1">
-            <Text className="text-body-sm font-semibold text-ink-950">Photos that generate the best model preview</Text>
+            <Text className="text-body-sm font-semibold text-ink-950">Photos for the catalog</Text>
             <Text className="text-caption text-ink-700">• Upload a sharp, high-resolution front photo of the entire garment.</Text>
             <Text className="text-caption text-ink-700">• Lay or hang it flat against a plain, contrasting background.</Text>
             <Text className="text-caption text-ink-700">• Use bright, even daylight. Avoid shadows, filters, glare, and screenshots.</Text>
@@ -86,7 +80,7 @@ export function ImageUploader({ listingId, images, editable, onUploaded }: Image
             <Text className="text-caption text-ink-700">Item type, exact color, material/fabric, pattern, fit, length, sleeve and neckline style, closures, pockets, lining, stretch, and included pieces.</Text>
             <Text className="text-caption text-ink-700">List every available size and color, measurements or size guidance, care instructions, condition, and any logo or decoration placement.</Text>
           </View>
-          <Text className="text-caption font-medium text-danger">AI previews are checked against these originals. Inaccurate, cropped, blurry, filtered, or incomplete submissions may be rejected.</Text>
+          <Text className="text-caption font-medium text-danger">Bawi generates a catalog photo from each upload. Check the results before submitting for approval.</Text>
         </View>
       ) : null}
       {images.length > 0 ? (
@@ -108,7 +102,7 @@ export function ImageUploader({ listingId, images, editable, onUploaded }: Image
         <>
           <Text className="text-caption text-ink-500">JPEG, PNG, or WebP. Up to 20 MB per photo.</Text>
           <Button variant="secondary" onPress={pickAndUpload} loading={uploading}>
-            Add clear product photos
+            {uploading ? "Generating catalog photos…" : "Add product photos"}
           </Button>
         </>
       ) : null}

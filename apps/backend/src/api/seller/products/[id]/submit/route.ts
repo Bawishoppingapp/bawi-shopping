@@ -36,44 +36,49 @@ export async function POST(
     return
   }
 
-  if (!isValidTransition(listing.status, "pending_review")) {
-    res.status(422).json({
-      message: `Cannot submit a product with status "${listing.status}"`,
+  const listingId = listing.id
+  await req.scope.resolve(Modules.LOCKING).execute(`product-image:${listingId}`, async () => {
+    const listing = await productListingModuleService.retrieveProductListing(listingId)
+
+    if (!isValidTransition(listing.status, "pending_review")) {
+      res.status(422).json({
+        message: `Cannot submit a product with status "${listing.status}"`,
+      })
+      return
+    }
+
+    const productModuleService = req.scope.resolve(Modules.PRODUCT)
+    const product = await productModuleService.retrieveProduct(listing.product_id, {
+      relations: ["variants"],
     })
-    return
-  }
 
-  const productModuleService = req.scope.resolve(Modules.PRODUCT)
-  const product = await productModuleService.retrieveProduct(listing.product_id, {
-    relations: ["variants"],
-  })
+    if (!product.variants?.length) {
+      res.status(422).json({
+        message: "Add at least one color/size variant before submitting for review",
+      })
+      return
+    }
 
-  if (!product.variants?.length) {
-    res.status(422).json({
-      message: "Add at least one color/size variant before submitting for review",
+    const previousStatus = listing.status
+
+    const updated = await productListingModuleService.updateProductListings({
+      id: listing.id,
+      status: "pending_review",
+      submitted_at: new Date(),
     })
-    return
-  }
 
-  const previousStatus = listing.status
+    const auditLogModuleService: AuditLogModuleService = req.scope.resolve(AUDIT_LOG_MODULE)
+    await auditLogModuleService.record({
+      actorType: "seller_user",
+      actorId: req.auth_context.actor_id,
+      action: "product_listing.submitted",
+      entityType: "product_listing",
+      entityId: listing.id,
+      vendorId,
+      beforeState: { status: previousStatus },
+      afterState: { status: "pending_review" },
+    })
 
-  const updated = await productListingModuleService.updateProductListings({
-    id: listing.id,
-    status: "pending_review",
-    submitted_at: new Date(),
+    res.json({ listing: updated })
   })
-
-  const auditLogModuleService: AuditLogModuleService = req.scope.resolve(AUDIT_LOG_MODULE)
-  await auditLogModuleService.record({
-    actorType: "seller_user",
-    actorId: req.auth_context.actor_id,
-    action: "product_listing.submitted",
-    entityType: "product_listing",
-    entityId: listing.id,
-    vendorId,
-    beforeState: { status: previousStatus },
-    afterState: { status: "pending_review" },
-  })
-
-  res.json({ listing: updated })
 }

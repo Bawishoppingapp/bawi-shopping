@@ -28,6 +28,7 @@ const cspHeader = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  experimental: { serverActions: { bodySizeLimit: "4352kb" } },
   transpilePackages: ["@bawi/ui"],
   // Standalone output - see apps/seller-portal/Dockerfile and
   // docs/DEPLOYMENT.md. Skipped on Vercel (sets VERCEL=1 automatically) -
