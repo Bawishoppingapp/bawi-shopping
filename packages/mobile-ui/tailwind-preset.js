@@ -38,12 +38,12 @@ module.exports = {
         // over a photo (gallery dots, sold-out overlays) and must stay
         // white regardless of app theme.
         surface: withOpacity("--color-surface"),
-        // A solid dark fill (primary buttons, selected chips, unread
-        // dots) that's deliberately NOT part of the ink text scale, so
-        // it never inverts to a light color in dark mode - it's always
-        // meant to read as "solid, high-contrast surface with white
-        // text on top," in both themes.
-        "ink-solid": "#151210",
+        // The solid high-contrast fill (primary buttons, selected chips,
+        // unread dots, toasts): near-black in light mode, cream in dark
+        // mode, so it always stands out from the page. Text and icons on
+        // it use `on-solid`, which flips the other way.
+        "ink-solid": withOpacity("--color-ink-solid"),
+        "on-solid": withOpacity("--color-on-solid"),
         gold: {
           600: withOpacity("--color-gold-600"),
           500: withOpacity("--color-gold-500"),

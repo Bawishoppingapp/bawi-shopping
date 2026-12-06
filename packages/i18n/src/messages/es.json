@@ -41,7 +41,7 @@
   "product.notFound": "Producto no encontrado",
   "product.soldOut": "Agotado",
   "home.hero.title": "Estilo sin esfuerzo, elegido para ti",
-  "home.hero.subtitle": "Descubre moda de marcas y boutiques independientes",
+  "home.hero.subtitle": "Moda seleccionada a mano, entregada por Bawi",
   "home.hero.cta": "Comprar novedades",
   "home.shopByCategory": "Comprar por categoría",
   "home.newArrivals": "Novedades",
@@ -137,7 +137,7 @@
   "order.deliveryCode": "Código de entrega",
   "order.deliveryCodeHint": "Comparte este código con el repartidor cuando llegue tu pedido",
   "order.cancelOrder": "Cancelar este pedido",
-  "order.cancelHint": "Puedes cancelar mientras el vendedor aún no haya comenzado a preparar tu pedido.",
+  "order.cancelHint": "Puedes cancelar hasta que empecemos a preparar tu pedido.",
   "order.requestReturn": "Solicitar una devolución",
   "order.returnReasonLabel": "Motivo de la devolución",
   "order.returnReasonDamaged": "El artículo llegó dañado",
@@ -158,7 +158,7 @@
   "common.off": "Desactivado",
   "common.details": "Detalles",
   "home.welcome": "Hola, {name}",
-  "home.tagline": "Moda de marcas independientes.",
+  "home.tagline": "Hecho en Addis. Hecho para enamorar.",
   "home.recentlyViewed": "Vistos recientemente",
   "home.justIn": "Recién llegados",
   "home.justInSubtitle": "Novedades de esta semana",
@@ -200,7 +200,7 @@
   "auth.networkError": "No pudimos conectar con el servidor. Comprueba tu conexión e inténtalo de nuevo.",
   "auth.accountExists": "Ya existe una cuenta con este correo.",
   "auth.registrationIncomplete": "Tu cuenta fue creada, pero no pudimos iniciar sesión. Intenta iniciar sesión.",
-  "auth.registerSubtitle": "Compra moda de marcas independientes en Bawi.",
+  "auth.registerSubtitle": "Crea tu cuenta de Bawi para empezar a comprar.",
   "auth.welcomeBack": "Te damos la bienvenida",
   "auth.loginSubtitle": "Inicia sesión en tu cuenta de Bawi.",
   "auth.forgotPassword": "¿Olvidaste tu contraseña?",
@@ -257,7 +257,7 @@
   ,"home.promoTitle": "Envío gratis a partir de {amount}"
   ,"account.currency": "Moneda"
   ,"account.currencyDescription": "Elige la moneda utilizada para mostrar precios en toda la aplicación."
-  ,"account.currencyNotice": "Los precios convertidos usan el tipo de cambio más reciente disponible. El pago conserva la moneda real de la transacción del vendedor y la confirma antes de pagar."
+  ,"account.currencyNotice": "Los precios convertidos usan el tipo de cambio más reciente disponible. Al pagar se confirma la moneda final antes del cobro."
   ,"account.currencyAttribution": "Tipos de cambio de ExchangeRate-API"
   ,"currency.etb": "Birr etíope"
   ,"currency.usd": "Dólar estadounidense"
@@ -296,7 +296,7 @@
   ,"onboarding.swipeHint": "Desliza para explorar"
   ,"onboarding.one.eyebrow": "Tu estilo, a tu manera"
   ,"onboarding.one.title": "Moda que se siente como tú."
-  ,"onboarding.one.body": "Descubre ropa, calzado y accesorios cuidadosamente seleccionados de vendedores independientes."
+  ,"onboarding.one.body": "Descubre ropa, calzado y accesorios cuidadosamente seleccionados por Bawi."
   ,"onboarding.two.eyebrow": "Encuéntralo más rápido"
   ,"onboarding.two.title": "De la inspiración a tu elección perfecta."
   ,"onboarding.two.body": "Explora categorías seleccionadas y busca los estilos que te gustan en una experiencia sencilla."
@@ -304,16 +304,18 @@
   ,"onboarding.three.title": "Moda local, entregada con cuidado."
   ,"onboarding.three.body": "Compra en ETB, paga de forma segura con Telebirr y sigue tu pedido en cada paso."
   ,"home.productsComingSoon": "Nuevos estilos en camino"
-  ,"home.productsComingSoonBody": "Los productos aprobados aparecerán aquí a medida que los vendedores agreguen sus colecciones."
+  ,"home.productsComingSoonBody": "Las nuevas piezas aparecerán aquí en cuanto estén listas."
   ,"home.comingSoon": "Próximamente"
   ,"home.trendingNow": "La selección Bawi"
-  ,"home.trendingSubtitle": "Novedades de marcas independientes"
+  ,"home.trendingSubtitle": "Novedades elegidas por Bawi"
   ,"home.moreToExplore": "Más para descubrir"
   ,"search.audience.women": "Mujer"
   ,"search.audience.men": "Hombre"
   ,"search.audience.girls": "Niñas"
   ,"search.audience.boys": "Niños"
   ,"search.audience.baby": "Bebé"
+  ,"search.audience.youngWomen": "Mujeres jóvenes"
+  ,"search.audience.kids": "Niños"
   ,"search.category.all": "Ver todo"
   ,"search.category.newIn": "Novedades"
   ,"search.category.dresses": "Vestidos"

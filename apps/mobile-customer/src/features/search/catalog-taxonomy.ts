@@ -50,6 +50,23 @@ export const BROWSE_AUDIENCES: BrowseAudience[] = [
     ],
   },
   {
+    key: "youngWomen",
+    labelKey: "search.audience.youngWomen",
+    aliases: ["young-women"],
+    choices: [
+      choice("all", ["young-women"], "young women"),
+      choice("newIn", ["new-in", "new-arrivals"], "new"),
+      choice("dresses", ["dresses"]),
+      tops,
+      choice("bottoms", ["bottoms", "pants", "jeans"], "pants"),
+      sets,
+      shoes,
+      bags,
+      jewelry,
+      accessories,
+    ],
+  },
+  {
     key: "men",
     labelKey: "search.audience.men",
     aliases: ["men", "menswear"],
@@ -69,49 +86,16 @@ export const BROWSE_AUDIENCES: BrowseAudience[] = [
     ],
   },
   {
-    key: "girls",
-    labelKey: "search.audience.girls",
-    aliases: ["girls", "girlswear"],
+    key: "kids",
+    labelKey: "search.audience.kids",
+    aliases: ["kids", "children", "girls", "boys", "baby"],
     choices: [
-      choice("all", ["girls", "girlswear"], "girls"),
+      choice("all", ["kids", "children"], "kids"),
       choice("dresses", ["dresses"]),
       tops,
       choice("bottoms", ["bottoms", "pants", "jeans"], "pants"),
       sets,
       choice("jackets", ["jackets-sweaters", "jackets"], "jacket"),
-      shoes,
-      bags,
-      jewelry,
-      accessories,
-    ],
-  },
-  {
-    key: "boys",
-    labelKey: "search.audience.boys",
-    aliases: ["boys", "boyswear"],
-    choices: [
-      choice("all", ["boys", "boyswear"], "boys"),
-      choice("shirts", ["shirts"]),
-      tops,
-      choice("bottoms", ["bottoms", "pants", "jeans"], "pants"),
-      sets,
-      choice("jackets", ["jackets-sweaters", "jackets"], "jacket"),
-      shoes,
-      bags,
-      accessories,
-    ],
-  },
-  {
-    key: "baby",
-    labelKey: "search.audience.baby",
-    aliases: ["baby", "babies", "babywear"],
-    choices: [
-      choice("all", ["baby", "babies", "babywear"], "baby"),
-      choice("onePieces", ["one-pieces", "onesies", "rompers", "jumpsuits"], "onesie"),
-      sets,
-      tops,
-      choice("bottoms", ["bottoms", "pants"], "pants"),
-      choice("sleepwear", ["sleepwear", "lingerie-sleep"], "sleepwear"),
       shoes,
       accessories,
     ],
@@ -138,6 +122,6 @@ export function findBrowseCategory(
   if (audienceRoot?.children.length) {
     return flatten(audienceRoot.children).find((node) => item.aliases.includes(normalize(node.handle)));
   }
-  if (["girls", "boys", "baby"].includes(audience.key)) return undefined;
+  if (audience.key === "kids") return undefined;
   return all.find((node) => item.aliases.includes(normalize(node.handle)));
 }

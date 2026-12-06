@@ -49,13 +49,13 @@ describe("AddToCartForm", () => {
     vi.mocked(addToCartAction.addToCart).mockResolvedValue({ status: "idle" })
     renderForm()
 
-    await userEvent.click(screen.getByRole("button", { name: "Add to cart" }))
+    await userEvent.click(screen.getByRole("button", { name: "Add to bag" }))
 
     // useActionState resolves asynchronously - assert via waitFor (same
     // reasoning as register-form.test.tsx/login-form.test.tsx) rather than
     // immediately after the click, which was flaky under load.
     await waitFor(() => {
-      expect(screen.getByText("Added to cart")).toBeInTheDocument()
+      expect(screen.getByText("Added to bag")).toBeInTheDocument()
     })
   })
 
@@ -66,7 +66,7 @@ describe("AddToCartForm", () => {
     })
     renderForm()
 
-    await userEvent.click(screen.getByRole("button", { name: "Add to cart" }))
+    await userEvent.click(screen.getByRole("button", { name: "Add to bag" }))
 
     await waitFor(() => {
       expect(screen.getByText("Only a limited quantity is available.")).toBeInTheDocument()

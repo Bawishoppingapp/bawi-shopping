@@ -374,38 +374,11 @@ describe("Category management, search, filtering, sorting, and approved-only vis
       expect(codes).toEqual([inCategory.listing.product_code])
     })
 
-    test("filters by brand (seller slug)", async () => {
-      const otherSlug = `discovery-other-seller-${suffix}`
-      await post("/seller-test-support/provision", {
-        name: `Discovery Other Seller ${suffix}`,
-        slug: otherSlug,
-        email: `discovery-other-${suffix}@example.test`,
-        password: "correct-horse-battery-o",
-      })
-      const otherLogin = await post("/auth/seller_user/emailpass", {
-        email: `discovery-other-${suffix}@example.test`,
-        password: "correct-horse-battery-o",
-      })
-      const otherToken = otherLogin.data.token
-
+    test("ignores a brand (seller) filter so sellers can't be singled out", async () => {
       const mine = await createApprovedProduct({ title: `MineBrand ${suffix}` })
-
-      const otherCreated = await post(
-        "/seller/products",
-        validProductPayload({ title: `OtherBrand ${suffix}` }, baseCategoryId),
-        otherToken
-      )
-      await post(`/seller/products/${otherCreated.data.listing.id}/submit`, undefined, otherToken)
-      await post(
-        `/admin/product-listings/${otherCreated.data.listing.id}/approve`,
-        undefined,
-        adminToken
-      )
-
-      const results = await get(`/products?brand=${sellerSlug}`)
+      const results = await get(`/products?brand=no-such-seller-${suffix}`)
       const codes = results.data.products.map((p: { productCode: string }) => p.productCode)
       expect(codes).toContain(mine.listing.product_code)
-      expect(codes).not.toContain(otherCreated.data.listing.product_code)
     })
 
     test("filters by size and color", async () => {
@@ -524,30 +497,10 @@ describe("Category management, search, filtering, sorting, and approved-only vis
   })
 
   describe("public brands", () => {
-    test("only returns sellers with at least one approved listing", async () => {
-      const neverApprovedSlug = `discovery-never-approved-${suffix}`
-      await post("/seller-test-support/provision", {
-        name: `Never Approved ${suffix}`,
-        slug: neverApprovedSlug,
-        email: `discovery-never-${suffix}@example.test`,
-        password: "correct-horse-battery-n",
-      })
-      const neverLogin = await post("/auth/seller_user/emailpass", {
-        email: `discovery-never-${suffix}@example.test`,
-        password: "correct-horse-battery-n",
-      })
-      await post(
-        "/seller/products",
-        validProductPayload({}, baseCategoryId),
-        neverLogin.data.token
-      )
-
-      await createApprovedProduct({ title: `BrandVisible ${suffix}` })
-
+    test("never lists sellers, even ones with approved products", async () => {
+      await createApprovedProduct({ title: `BrandHidden ${suffix}` })
       const response = await get("/brands")
-      const slugs = response.data.brands.map((b: { slug: string }) => b.slug)
-      expect(slugs).toContain(sellerSlug)
-      expect(slugs).not.toContain(neverApprovedSlug)
+      expect(response.data.brands).toEqual([])
     })
   })
 })

@@ -162,7 +162,7 @@ export class PostgresSearchService implements SearchService {
       }
 
       if (q) {
-        const haystack = `${product.title ?? ""} ${product.description ?? ""} ${seller.name}`.toLowerCase()
+        const haystack = `${product.title ?? ""} ${product.description ?? ""}`.toLowerCase()
         if (!haystack.includes(q)) {
           continue
         }

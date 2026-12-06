@@ -47,7 +47,6 @@ export async function GET(req: MedusaRequest, res: MedusaResponse): Promise<void
     cursor: parseStringParam(req.query.cursor),
     filters: {
       categoryId: parseStringParam(req.query.category),
-      brandSlug: parseStringParam(req.query.brand),
       size: parseStringParam(req.query.size),
       color: parseStringParam(req.query.color),
       priceMin: parseIntParam(req.query.price_min),
