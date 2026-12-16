@@ -83,6 +83,9 @@ export default function SellLoginScreen() {
         <Button onPress={onSubmit} loading={submitting}>
           Log in
         </Button>
+        <Pressable accessibilityRole="button" onPress={() => router.push("/forgot-password")} className="items-center py-2">
+          <Text className="text-body-sm font-medium text-ink-950">Forgot password?</Text>
+        </Pressable>
         {submitting ? (
           <Text className="text-center text-body-sm text-ink-500">
             Connecting to the seller service. This may take a moment if the service is starting.
