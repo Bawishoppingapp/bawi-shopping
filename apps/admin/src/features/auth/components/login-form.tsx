@@ -1,6 +1,7 @@
 "use client"
 
 import { useActionState } from "react"
+import Link from "next/link"
 import { Button, FormField, Input } from "@bawi/ui"
 import { loginAdmin } from "../actions/login"
 import { initialLoginState } from "../constants"
@@ -26,6 +27,10 @@ export function LoginForm() {
       <Button type="submit" loading={pending} className="mt-2">
         Log in
       </Button>
+
+      <Link href="/forgot-password" className="text-center text-sm text-neutral-500 hover:text-neutral-900 hover:underline">
+        Forgot password?
+      </Link>
     </form>
   )
 }

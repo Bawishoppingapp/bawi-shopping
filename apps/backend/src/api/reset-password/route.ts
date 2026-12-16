@@ -1,7 +1,22 @@
 import type { MedusaRequest, MedusaResponse } from "@medusajs/framework/http"
 
-/** A browser fallback for reset links opened from email on iOS and Android. */
+/** Where each account type signs in again after choosing a new password. */
+function signInPages(): Record<string, { url: string; label: string }> {
+  return {
+    customer: { url: `${process.env.STOREFRONT_URL ?? "https://bawi-shopping-storefront.vercel.app"}/login`, label: "Open Bawi Shopping and log in with your new password." },
+    user: { url: `${process.env.ADMIN_APP_URL ?? "https://bawi-shopping-admin.vercel.app"}/login`, label: "Log in to Bawi admin" },
+    seller_user: { url: `${process.env.SELLER_PORTAL_URL ?? "https://bawi-shopping-seller-portal.vercel.app"}/login`, label: "Log in to the seller portal" },
+  }
+}
+
+/**
+ * The page every password-reset email links to: shoppers (from the app or
+ * website), admins and sellers. The link's fragment carries the one-time
+ * token, the email and, for admins and sellers, the account type.
+ */
 export async function GET(_req: MedusaRequest, res: MedusaResponse): Promise<void> {
+  // JSON in a <script>: escape "<" so a value can never close the tag.
+  const pages = JSON.stringify(signInPages()).replaceAll("<", "\\u003c")
   res.setHeader("Cache-Control", "no-store")
   res.setHeader("Referrer-Policy", "no-referrer")
   res.setHeader("Content-Security-Policy", "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'")
@@ -45,12 +60,14 @@ export async function GET(_req: MedusaRequest, res: MedusaResponse): Promise<voi
     const params = new URLSearchParams(location.hash.slice(1));
     const token = params.get('token');
     const email = params.get('email');
+    const pages = ${pages};
+    const actor = Object.hasOwn(pages, params.get('actor') ?? '') ? params.get('actor') : 'customer';
     history.replaceState(null, '', location.pathname);
     const form = document.getElementById('reset-form');
     const message = document.getElementById('message');
     if (!token || !email) {
       form.hidden = true;
-      message.textContent = 'This reset link is incomplete. Request a new email from the Bawi Shopping app.';
+      message.textContent = 'This reset link is incomplete. Request a new password-reset email.';
     }
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -63,7 +80,7 @@ export async function GET(_req: MedusaRequest, res: MedusaResponse): Promise<voi
       button.disabled = true;
       message.textContent = '';
       try {
-        const response = await fetch('/auth/customer/emailpass/update', {
+        const response = await fetch('/auth/' + actor + '/emailpass/update', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + token },
           body: JSON.stringify({ email, password }),
@@ -71,9 +88,17 @@ export async function GET(_req: MedusaRequest, res: MedusaResponse): Promise<voi
         if (!response.ok) throw new Error('Reset failed');
         form.hidden = true;
         message.style.color = '#186341';
-        message.textContent = 'Password updated. Open Bawi Shopping and log in with your new password.';
+        if (actor === 'customer') {
+          message.textContent = 'Password updated. ' + pages.customer.label;
+        } else {
+          message.textContent = 'Password updated. ';
+          const link = document.createElement('a');
+          link.href = pages[actor].url;
+          link.textContent = pages[actor].label;
+          message.appendChild(link);
+        }
       } catch {
-        message.textContent = 'This link may have expired. Request a new password-reset email from the Bawi Shopping app.';
+        message.textContent = 'This link may have expired. Request a new password-reset email.';
         button.disabled = false;
       }
     });
