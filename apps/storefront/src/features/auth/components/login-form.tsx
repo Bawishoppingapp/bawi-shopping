@@ -30,6 +30,10 @@ export function LoginForm() {
         {pending ? t("login.submitting") : t("login.submit")}
       </Button>
 
+      <Link href="/forgot-password" className="text-center text-sm text-neutral-500 hover:text-neutral-900 hover:underline">
+        {t("auth.forgotPassword")}
+      </Link>
+
       <p className="text-center text-sm text-neutral-500">
         {t("login.noAccount")}{" "}
         <Link href="/register" className="font-medium text-neutral-900 hover:underline">

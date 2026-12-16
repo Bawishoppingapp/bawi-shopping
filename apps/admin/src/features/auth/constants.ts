@@ -10,3 +10,12 @@ export const initialLoginState: LoginFormState = {
   status: "idle",
   fieldErrors: {},
 }
+
+export interface ForgotPasswordState {
+  status: "idle" | "error" | "sent"
+  email?: string
+  fieldError?: string
+  formError?: string
+}
+
+export const initialForgotPasswordState: ForgotPasswordState = { status: "idle" }
