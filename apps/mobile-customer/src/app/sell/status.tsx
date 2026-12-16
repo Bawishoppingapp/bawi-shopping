@@ -1,7 +1,7 @@
 import { Button, StatusBadge, ThemedActivityIndicator, useThemeColors } from "@bawi/mobile-ui";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { RefreshControl, ScrollView, Text, View } from "react-native";
+import { Pressable, RefreshControl, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
@@ -124,6 +124,15 @@ export default function SellStatusScreen() {
               products.
             </Text>
             <Button onPress={() => router.push("/sell/activate")}>Activate my storefront</Button>
+            <Pressable
+              accessibilityRole="button"
+              onPress={() => router.push("/sell/login")}
+              className="items-center py-2"
+            >
+              <Text className="text-body-sm text-ink-500">
+                Already activated? <Text className="font-medium text-ink-950">Log in</Text>
+              </Text>
+            </Pressable>
           </View>
         ) : null}
 
